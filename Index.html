@@ -1,0 +1,986 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>MineX - Learn Bitcoin Mining</title>
+
+<meta name="description" content="MineX is a free learning platform that makes Bitcoin mining and blockchain technology easy to understand.">
+<meta name="keywords" content="Bitcoin, Bitcoin mining, blockchain, cryptocurrency, mining simulator, MineX">
+<meta name="author" content="MineX">
+
+<style>
+:root {
+    --orange: #f7931a;
+    --dark: #101318;
+    --card: #1b2029;
+    --light: #f4f5f7;
+    --muted: #aab1bd;
+    --green: #28c76f;
+}
+
+* {
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: var(--dark);
+    color: white;
+    line-height: 1.6;
+}
+
+header {
+    background: #171b22;
+    padding: 15px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 1px solid #303640;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+    color: var(--orange);
+}
+
+nav {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 13px;
+}
+
+nav a:hover {
+    color: var(--orange);
+}
+
+.hero {
+    padding: 90px 8%;
+    text-align: center;
+    background: linear-gradient(135deg,#151b25,#25201a);
+}
+
+.hero h1 {
+    font-size: 42px;
+    margin-bottom: 15px;
+}
+
+.hero h1 span {
+    color: var(--orange);
+}
+
+.hero p {
+    max-width: 650px;
+    margin: auto;
+    color: var(--muted);
+    font-size: 17px;
+}
+
+.btn {
+    display: inline-block;
+    background: var(--orange);
+    color: #111;
+    padding: 13px 22px;
+    border-radius: 7px;
+    text-decoration: none;
+    font-weight: bold;
+    border: none;
+    cursor: pointer;
+    margin: 8px 4px;
+    min-height: 44px;
+}
+
+.btn:hover {
+    opacity: .85;
+}
+
+.btn-secondary {
+    background: transparent;
+    color: white;
+    border: 1px solid var(--orange);
+}
+
+section {
+    padding: 65px 7%;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.section-title h2 {
+    font-size: 30px;
+    color: var(--orange);
+}
+
+.section-title p {
+    color: var(--muted);
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(230px,1fr));
+    gap: 20px;
+}
+
+.card {
+    background: var(--card);
+    padding: 25px;
+    border-radius: 12px;
+    border: 1px solid #303640;
+}
+
+.card h3 {
+    color: var(--orange);
+}
+
+.card p {
+    color: var(--muted);
+}
+
+.card button {
+    margin-top: 10px;
+}
+
+input, select {
+    width: 100%;
+    padding: 12px;
+    margin: 8px 0 15px;
+    background: #111720;
+    border: 1px solid #444d59;
+    color: white;
+    border-radius: 6px;
+    font-size: 15px;
+    min-height: 44px;
+}
+
+label {
+    display: block;
+    margin-top: 12px;
+}
+
+.result {
+    background: #111720;
+    padding: 15px;
+    border-radius: 7px;
+    margin-top: 15px;
+    overflow-wrap: anywhere;
+}
+
+.light-section {
+    background: var(--light);
+    color: #20242b;
+}
+
+.light-section .card {
+    background: white;
+    border: 1px solid #ddd;
+}
+
+.light-section .card p {
+    color: #555;
+}
+
+.light-section .section-title p {
+    color: #555;
+}
+
+.progress {
+    background: #333;
+    height: 12px;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.progress-bar {
+    background: var(--green);
+    height: 100%;
+    width: 0%;
+}
+
+footer {
+    text-align: center;
+    padding: 35px 7%;
+    background: #080b10;
+    color: var(--muted);
+}
+
+footer a {
+    color: var(--orange);
+    text-decoration: none;
+    margin: 5px;
+}
+
+.popup {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,.8);
+    z-index: 999;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.popup-content {
+    background: #202630;
+    padding: 30px;
+    max-width: 420px;
+    width: 100%;
+    border-radius: 12px;
+    text-align: center;
+    border: 1px solid var(--orange);
+}
+
+.close {
+    background: #555;
+    color: white;
+}
+
+.notice {
+    background: #332716;
+    border-left: 4px solid var(--orange);
+    padding: 15px;
+    margin: 20px 0;
+    color: #ffe0b3;
+}
+
+.quiz-option {
+    display: block;
+    padding: 12px;
+    margin: 8px 0;
+    background: #111720;
+    border: 1px solid #444d59;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.quiz-option input {
+    width: auto;
+    min-height: auto;
+    margin-right: 8px;
+}
+
+@media(max-width:650px) {
+    header {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    nav {
+        justify-content: center;
+    }
+
+    .hero h1 {
+        font-size: 31px;
+    }
+
+    section {
+        padding: 45px 5%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">₿ MineX</div>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#academy">Academy</a>
+        <a href="#simulator">Simulator</a>
+        <a href="#tools">Tools</a>
+        <a href="#quiz">Quiz</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+
+<!-- HOME -->
+
+<div class="hero" id="home">
+
+    <h1>Welcome to <span>MineX</span></h1>
+
+    <h2>Learn Today. Understand Tomorrow.</h2>
+
+    <p>
+        Discover Bitcoin, understand cryptocurrency mining
+        and explore blockchain technology through simple
+        lessons and free educational tools.
+    </p>
+
+    <br>
+
+    <a href="#academy" class="btn">Start Learning</a>
+
+    <a href="#simulator" class="btn btn-secondary">
+        Try Simulator
+    </a>
+
+</div>
+
+<!-- ABOUT -->
+
+<section>
+
+<div class="section-title">
+    <h2>Making Bitcoin Mining Easier</h2>
+
+    <p>Knowledge should be available to everyone.</p>
+</div>
+
+<div class="grid">
+
+    <div class="card">
+        <h3>📚 Learn</h3>
+        <p>
+            Understand Bitcoin and blockchain through
+            simple educational lessons.
+        </p>
+    </div>
+
+    <div class="card">
+        <h3>💻 Practise</h3>
+        <p>
+            Explore how mining works using our
+            educational mining simulator.
+        </p>
+    </div>
+
+    <div class="card">
+        <h3>🧮 Calculate</h3>
+        <p>
+            Use free calculators to understand mining
+            concepts and costs.
+        </p>
+    </div>
+
+    <div class="card">
+        <h3>🏆 Improve</h3>
+        <p>
+            Test your knowledge and monitor
+            your learning progress.
+        </p>
+    </div>
+
+</div>
+</section>
+
+<!-- ACADEMY -->
+
+<section class="light-section" id="academy">
+
+<div class="section-title">
+    <h2>MineX Academy</h2>
+    <p>Start with the basics and learn step by step.</p>
+</div>
+
+<div class="grid">
+
+    <div class="card">
+        <h3>Lesson 1: What is Bitcoin?</h3>
+        <p>
+            Bitcoin is a digital currency. People can
+            send and receive it over the internet
+            without using a traditional bank for every transaction.
+        </p>
+        <button class="btn" onclick="completeLesson(1)">
+            Mark as Completed
+        </button>
+    </div>
+
+    <div class="card">
+        <h3>Lesson 2: What is Blockchain?</h3>
+        <p>
+            Blockchain is a shared digital record
+            that stores information in groups called blocks.
+            These blocks are connected together.
+        </p>
+        <button class="btn" onclick="completeLesson(2)">
+            Mark as Completed
+        </button>
+    </div>
+
+    <div class="card">
+        <h3>Lesson 3: What is Mining?</h3>
+        <p>
+            Bitcoin mining uses computers to perform
+            calculations that help verify transactions
+            and secure the Bitcoin network.
+        </p>
+        <button class="btn" onclick="completeLesson(3)">
+            Mark as Completed
+        </button>
+    </div>
+
+    <div class="card">
+        <h3>Lesson 4: SHA-256</h3>
+        <p>
+            SHA-256 is a mathematical hashing method
+            used by Bitcoin. It converts information
+            into a fixed-length digital fingerprint.
+        </p>
+        <button class="btn" onclick="completeLesson(4)">
+            Mark as Completed
+        </button>
+    </div>
+
+    <div class="card">
+        <h3>Lesson 5: Mining Pools</h3>
+        <p>
+            Mining pools allow miners to combine
+            their computing power. Pool members
+            share rewards according to the pool's rules.
+        </p>
+        <button class="btn" onclick="completeLesson(5)">
+            Mark as Completed
+        </button>
+    </div>
+
+    <div class="card">
+        <h3>Lesson 6: Bitcoin Rewards</h3>
+        <p>
+            Bitcoin has a programmed reward system.
+            Mining rewards change through an event
+            called halving.
+        </p>
+        <button class="btn" onclick="completeLesson(6)">
+            Mark as Completed
+        </button>
+    </div>
+
+</div>
+
+<h3>Your Learning Progress</h3>
+
+<div class="progress">
+    <div class="progress-bar" id="progressBar"></div>
+</div>
+
+<p id="progressText">0 of 6 lessons completed.</p>
+
+</section>
+
+<!-- SIMULATOR -->
+
+<section id="simulator">
+
+<div class="section-title">
+    <h2>Bitcoin Mining Simulator</h2>
+
+    <p>
+        Practise how Bitcoin mining calculations work.
+    </p>
+</div>
+
+<div class="card">
+
+    <div class="notice">
+        Educational demonstration only. This simulator
+        does not mine real Bitcoin, connect to the Bitcoin
+        network, generate money or provide cryptocurrency.
+    </div>
+
+    <label for="difficulty">Choose difficulty:</label>
+
+    <select id="difficulty">
+        <option value="1">Easy - 1 leading zero</option>
+        <option value="2">Medium - 2 leading zeros</option>
+        <option value="3">Hard - 3 leading zeros</option>
+        <option value="4">Very Hard - 4 leading zeros</option>
+    </select>
+
+    <button class="btn" id="startMining" onclick="startMining()">
+        Start Simulation
+    </button>
+
+    <button class="btn close" onclick="stopMining()">
+        Stop
+    </button>
+
+    <div class="result">
+
+        <p id="miningStatus">Waiting to start...</p>
+
+        <p>Attempts: <strong id="attempts">0</strong></p>
+
+        <p>Current Nonce: <strong id="nonce">0</strong></p>
+
+        <p>Practice Hash:</p>
+
+        <p id="hashOutput">Not generated yet.</p>
+
+    </div>
+
+</div>
+
+</section>
+
+<!-- TOOLS -->
+
+<section class="light-section" id="tools">
+
+<div class="section-title">
+    <h2>MineX Free Tools</h2>
+
+    <p>Learn how mining calculations work.</p>
+</div>
+
+<div class="grid">
+
+    <div class="card">
+
+        <h3>Hash Rate Converter</h3>
+
+        <label for="hashRate">Enter hash rate in TH/s:</label>
+
+        <input type="number" id="hashRate" min="0"
+        placeholder="Example: 100">
+
+        <button class="btn" onclick="convertHash()">
+            Convert
+        </button>
+
+        <div class="result" id="hashResult">
+            Your result will appear here.
+        </div>
+
+    </div>
+
+    <div class="card">
+
+        <h3>Electricity Cost Calculator</h3>
+
+        <label for="power">Power consumption (Watts):</label>
+
+        <input type="number" id="power" min="0"
+        placeholder="Example: 3000">
+
+        <label for="hours">Hours used per day:</label>
+
+        <input type="number" id="hours" min="0" max="24"
+        placeholder="Example: 24">
+
+        <label for="electricity">Electricity price per kWh:</label>
+
+        <input type="number" id="electricity" min="0"
+        placeholder="Enter your local price">
+
+        <button class="btn" onclick="electricityCost()">
+            Calculate
+        </button>
+
+        <div class="result" id="electricityResult">
+            Your result will appear here.
+        </div>
+
+    </div>
+
+    <div class="card">
+
+        <h3>Mining Pool Fee Calculator</h3>
+
+        <label for="reward">Example mining reward:</label>
+
+        <input type="number" id="reward" min="0"
+        placeholder="Example: 0.01">
+
+        <label for="fee">Pool fee (%):</label>
+
+        <input type="number" id="fee" min="0" max="100"
+        placeholder="Example: 2">
+
+        <button class="btn" onclick="poolFee()">
+            Calculate
+        </button>
+
+        <div class="result" id="poolResult">
+            Your result will appear here.
+        </div>
+
+    </div>
+
+</div>
+
+</section>
+
+<!-- QUIZ -->
+
+<section id="quiz">
+
+<div class="section-title">
+    <h2>Test Your Knowledge</h2>
+
+    <p>Answer these questions and see what you know.</p>
+</div>
+
+<div class="card">
+
+    <form id="quizForm">
+
+        <p><strong>1. What is Bitcoin?</strong></p>
+
+        <label class="quiz-option">
+            <input type="radio" name="q1" value="a">
+            A digital currency
+        </label>
+
+        <label class="quiz-option">
+            <input type="radio" name="q1" value="b">
+            A traditional bank
+        </label>
+
+        <p><strong>2. What is blockchain?</strong></p>
+
+        <label class="quiz-option">
+            <input type="radio" name="q2" value="a">
+            A computer screen
+        </label>
+
+        <label class="quiz-option">
+            <input type="radio" name="q2" value="b">
+            A shared digital record
+        </label>
+
+        <p><strong>3. What is SHA-256 used for in Bitcoin?</strong></p>
+
+        <label class="quiz-option">
+            <input type="radio" name="q3" value="a">
+            Hashing information
+        </label>
+
+        <label class="quiz-option">
+            <input type="radio" name="q3" value="b">
+            Charging computers
+        </label>
+
+        <p><strong>4. Does this MineX simulator mine real Bitcoin?</strong></p>
+
+        <label class="quiz-option">
+            <input type="radio" name="q4" value="a">
+            Yes
+        </label>
+
+        <label class="quiz-option">
+            <input type="radio" name="q4" value="b">
+            No
+        </label>
+
+        <button type="button" class="btn" onclick="checkQuiz()">
+            Submit Answers
+        </button>
+
+    </form>
+
+    <div class="result" id="quizResult"></div>
+
+</div>
+
+</section>
+
+<!-- SUPPORT -->
+
+<section class="light-section">
+
+<div class="section-title">
+
+    <h2>Support MineX</h2>
+
+    <p>
+        Help us improve MineX and continue providing
+        free educational resources.
+    </p>
+
+</div>
+
+<div class="card" style="text-align:center">
+
+    <h3>Your Support Matters</h3>
+
+    <p>
+        If you find MineX useful, you are welcome
+        to support our work through a voluntary donation.
+    </p>
+
+    <a class="btn"
+    href="https://wa.me/260772850006?s=t"
+    target="_blank"
+    rel="noopener noreferrer">
+        Support MineX on WhatsApp
+    </a>
+
+    <p>
+        Donations are voluntary. No payment is required
+        to use MineX.
+    </p>
+
+</div>
+
+</section>
+
+<!-- CONTACT -->
+
+<section id="contact">
+
+<div class="section-title">
+    <h2>Contact MineX</h2>
+    <p>We are happy to hear from you.</p>
+</div>
+
+<div class="card" style="text-align:center">
+
+    <h3>Get in Touch</h3>
+
+    <p>Email:</p>
+
+    <a href="mailto:Minex.support247@gmail.com">
+        Minex.support247@gmail.com
+    </a>
+
+    <p>Phone / WhatsApp:</p>
+
+    <a href="https://wa.me/260772850006">
+        +260 772 850 006
+    </a>
+
+</div>
+
+</section>
+
+<!-- TRUST AND LEGAL -->
+
+<section class="light-section">
+
+<div class="section-title">
+    <h2>Important Information</h2>
+    <p>Transparency and honesty matter to us.</p>
+</div>
+
+<div class="grid">
+
+    <div class="card">
+        <h3>About MineX</h3>
+        <p>
+            MineX is an independent educational platform
+            created to make Bitcoin and blockchain easier
+            to understand.
+        </p>
+    </div>
+
+    <div class="card">
+        <h3>Privacy</h3>
+        <p>
+            This basic version stores learning progress
+            locally in your browser. It does not provide
+            user accounts or collect payment details.
+        </p>
+    </div>
+
+    <div class="card">
+        <h3>Disclaimer</h3>
+        <p>
+            Educational information is not financial
+            advice. Cryptocurrency involves risks.
+            The simulator does not mine real Bitcoin.
+        </p>
+    </div>
+
+    <div class="card">
+        <h3>Terms of Use</h3>
+        <p>
+            Use MineX for educational purposes.
+            Do not treat simulator results as actual
+            mining results or financial returns.
+        </p>
+    </div>
+
+</div>
+
+</section>
+
+<footer>
+
+    <h2 style="color:var(--orange)">MineX</h2>
+
+    <p>Making Bitcoin Mining Easier for Everyone.</p>
+
+    <p>Learn Today. Understand Tomorrow.</p>
+
+    <p>
+        © <span id="year"></span> MineX.
+        All rights reserved.
+    </p>
+
+    <p>
+        Educational platform only. No real Bitcoin
+        mining or cryptocurrency payments.
+    </p>
+
+</footer>
+
+<!-- DONATION POPUP -->
+
+<div class="popup" id="donationPopup">
+
+    <div class="popup-content">
+
+        <h2 style="color:var(--orange)">
+            Support MineX ❤️
+        </h2>
+
+        <p>
+            Are you enjoying learning with MineX?
+            Your voluntary support can help us improve
+            the platform and keep learning resources free.
+        </p>
+
+        <a class="btn"
+        href="https://wa.me/260772850006?s=t"
+        target="_blank"
+        rel="noopener noreferrer">
+            Support Us on WhatsApp
+        </a>
+
+        <br>
+
+        <button class="btn close" onclick="closeDonation()">
+            Maybe Later
+        </button>
+
+    </div>
+
+</div>
+
+<script>
+
+// YEAR
+
+document.getElementById("year").textContent =
+    new Date().getFullYear();
+
+
+// LEARNING PROGRESS
+
+function completeLesson(number) {
+
+    let completed = JSON.parse(
+        localStorage.getItem("minexLessons") || "[]"
+    );
+
+    if (!completed.includes(number)) {
+        completed.push(number);
+    }
+
+    localStorage.setItem(
+        "minexLessons",
+        JSON.stringify(completed)
+    );
+
+    updateProgress();
+}
+
+function updateProgress() {
+
+    let completed = JSON.parse(
+        localStorage.getItem("minexLessons") || "[]"
+    );
+
+    let percentage = (completed.length / 6) * 100;
+
+    document.getElementById("progressBar").style.width =
+        percentage + "%";
+
+    document.getElementById("progressText").textContent =
+        completed.length + " of 6 lessons completed.";
+}
+
+updateProgress();
+
+
+// MINING SIMULATOR
+
+let miningTimer = null;
+let miningRunning = false;
+
+async function startMining() {
+
+    if (miningRunning) return;
+
+    if (!window.crypto || !crypto.subtle) {
+        document.getElementById("miningStatus").textContent =
+            "Secure browser connection required. Open MineX using HTTPS.";
+        return;
+    }
+
+    miningRunning = true;
+
+    let difficulty = Number(
+        document.getElementById("difficulty").value
+    );
+
+    let attempts = 0;
+    let nonce = 0;
+
+    document.getElementById("miningStatus").textContent =
+        "Simulation running...";
+
+    document.getElementById("startMining").disabled = true;
+
+    async function runBatch() {
+
+        if (!miningRunning) return;
+
+        for (let i = 0; i < 100 && miningRunning; i++) {
+
+            let data = "MineX educational simulation " + nonce;
+
+            let encoded = new TextEncoder().encode(data);
+
+            let hashBuffer = await crypto.subtle.digest(
+                "SHA-256",
+                encoded
+            );
+
+            let hashArray = Array.from(
+                new Uint8Array(hashBuffer)
+            );
+
+            let hash = hashArray.map(
+                b => b.toString(16).padStart(2, "0")
+            ).join("");
+
+            attempts++;
+
+            document.getElementById("attempts").textContent =
+                attempts.toLocaleString();
+
+            document.getElementById("nonce").textContent =
+                nonce;
+
+            document.getElementById("hashOutput").textContent =
+                hash;
+
+            if (hash.startsWith("0".repeat(difficulty))) {
+
+                miningRunning = false;
+
+                document.getElementById("miningStatus").textContent =
+                    "Practice result found! This is not a real Bitcoin block.";
+
+                document.getElementById("startM
