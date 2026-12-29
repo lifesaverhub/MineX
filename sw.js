@@ -1,4 +1,4 @@
-const CACHE_NAME="minex-global-learning-v1";
+const CACHE_NAME="minex-global-learning-v3";
 const CORE=[
  "./","./index.html","./styles.css","./app.js","./manifest.webmanifest",
  "./assets/minex-share-card.png",
@@ -10,7 +10,13 @@ const CORE=[
  "./teacher-resources/minex-learner-workbook.pdf"
 ];
 self.addEventListener("install",event=>{
- event.waitUntil(caches.open(CACHE_NAME).then(cache=>cache.addAll(CORE)).then(()=>self.skipWaiting()));
+ event.waitUntil((async()=>{
+  const cache=await caches.open(CACHE_NAME);
+  // Cache each same-origin asset independently. A single unavailable PDF
+  // must not stop the service worker from installing for the rest of MineX.
+  await Promise.allSettled(CORE.map(path=>cache.add(path)));
+  await self.skipWaiting();
+ })());
 });
 self.addEventListener("activate",event=>{
  event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key!==CACHE_NAME).map(key=>caches.delete(key)))).then(()=>self.clients.claim()));
