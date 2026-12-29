@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://lifesaverhub.github.io/MineX/sitemap.xml
